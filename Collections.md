@@ -96,3 +96,26 @@ Response:
 ### Create a Collection:
 Create a collection file in application/collection/[:collectionName].php
 
+### validation
+The validation is done just as in the example within an associative array. Possible options are: max_lenth, min_length and required.
+
+```php
+//file: application/collections/example.php
+class Example extends Collection
+{
+    public function __construct()
+    {
+        parent::__construct();
+        //with this structure you can build a rest api
+        $this->structure = [
+          'fullname' => 'text',
+          'date2' => 'timestamp',
+          'lastname' => 'text'
+        ];
+        $this->validation = [
+          'fullname'=>["min_length"=>2,"max_length"=>100,"required"=>true],
+          'lastname'=>["required"=>true]
+        ];
+    }
+}
+```
