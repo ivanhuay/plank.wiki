@@ -1,0 +1,98 @@
+### What is a plank collection?
+
+A collection automatically creates an api rest. For this is necessary to configure the connection to the database.
+
+The configuration file is application/config/database.php
+```php
+//file: application/collections/example.php
+class Example extends Collection
+{
+    public function __construct()
+    {
+        parent::__construct();
+        //with this structure you can build a rest api
+        $this->structure = [
+          'fullname' => 'text',
+          'date2' => 'timestamp',
+          'lastname' => 'text'
+        ];
+    }
+}
+```
+The api explose in yourdomain.example/api/:collection
+#### Create record in database:
+```
+curl -X POST -H "Content-Type: application/x-www-form-urlencoded" -d 'fullname=pepino&lastname=asdasd' "http://localhost/plank/api/example/"
+```
+Response:
+```json
+{
+  "success": true,
+  "data": {
+    "fullname": "pepino",
+    "date2": "2017-02-02 15:36:59",
+    "lastname": "asdasd",
+    "_id": "3"
+  }
+}
+```
+#### Get all record in database:
+```
+curl -X GET -H "Content-Type: application/x-www-form-urlencoded" "http://localhost/plank/api/example/"
+```
+Response:
+```json
+{
+  "success": true,
+  "data": [
+    {
+      "fullname": "nikola tesla",
+      "date2": "2017-02-02 12:33:25",
+      "lastname": "tesla",
+      "_id": "1"
+    },
+    {
+      "fullname": "max planck",
+      "date2": "2017-02-02 12:33:52",
+      "lastname": "planck",
+      "_id": "2"
+    },
+    {
+     "fullname": "pepino",
+     "date2": "2017-02-02 15:36:59",
+     "lastname": "asdasd",
+     "_id": "3"
+    }
+  ]
+}
+```
+#### Update Record:
+```
+curl -X PUT -H "Content-Type: application/x-www-form-urlencoded" -d 'fullname=pepino&lastname=plank' "http://localhost/plank/api/example/3"
+```
+Response:
+```json
+{
+  "success": true,
+  "data": {
+    "fullname": "pepino",
+    "date2": "2017-02-02 15:36:59",
+    "lastname": "plank",
+    "_id": "3"
+  }
+}
+```
+### Delete Record:
+```
+curl -X DELETE -H "Content-Type: application/x-www-form-urlencoded" -d 'fullname=pepino&lastname=plank' "http://localhost/plank/api/example/3"
+```
+Response:
+```json
+{
+  "success": true,
+  "message": "Document Deleted."
+}
+```
+### Create a Collection:
+Create a collection file in application/collection/[:collectionName].php
+
